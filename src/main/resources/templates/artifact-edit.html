@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Sửa vật phẩm</title>
+</head>
+<body>
+
+<h2>Sửa vật phẩm</h2>
+
+<form th:action="@{/items/update}"
+      th:object="${item}"
+      method="post"
+      enctype="multipart/form-data">
+
+    <input type="hidden" th:field="*{id}">
+
+    Tên:
+    <input th:field="*{itemName}">
+    <br>
+
+    Game:
+    <input th:field="*{gameTitle}">
+    <br>
+
+    Giá:
+    <input th:field="*{marketPrice}">
+    <br>
+
+    Ngày:
+    <input type="date" th:field="*{dropDate}">
+    <br>
+    Rarity:
+    <select th:field="*{rarity}">
+        <option th:each="r : ${rarities}"
+                th:value="${r.id}"
+                th:text="${r.name}">
+        </option>
+    </select>
+    <br>
+    <div>
+        <img th:if="${item.itemImage != null}"
+             th:src="@{'/uploads/' + ${item.itemImage}}"
+             width="100">
+    </div>
+
+    Ảnh mới:
+    <input type="file" name="file">
+    <br>
+
+    <button type="submit">Cập nhật</button>
+</form>
+
+</body>
+</html>

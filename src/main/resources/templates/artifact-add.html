@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thêm vật phẩm</title>
+</head>
+<body>
+
+<h2>Thêm vật phẩm</h2>
+
+<form th:action="@{/items/save}"
+      th:object="${item}"
+      method="post"
+      enctype="multipart/form-data">
+
+    Tên:
+    <input th:field="*{itemName}">
+    <span style="color:red" th:errors="*{itemName}"></span>
+    <br>
+
+    Game:
+    <input th:field="*{gameTitle}">
+    <span style="color:red" th:errors="*{gameTitle}"></span>
+    <br>
+
+    Giá:
+    <input th:field="*{marketPrice}">
+    <br>
+
+    Ngày:
+    <input type="date" th:field="*{dropDate}">
+    <span style="color:red" th:errors="*{dropDate}"></span>
+    <br>
+
+    Rarity:
+    <select th:field="*{rarity}">
+        <option th:each="r : ${rarities}"
+                th:value="${r.id}"
+                th:text="${r.name}">
+        </option>
+    </select>
+    <br>
+
+    Ảnh:
+    <input type="file" name="file">
+    <br>
+
+    <button type="submit">Lưu</button>
+</form>
+
+</body>
+</html>
